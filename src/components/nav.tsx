@@ -24,7 +24,7 @@ export function Nav({ isAdmin }: { isAdmin: boolean }) {
             href={l.href}
             aria-current={active ? "page" : undefined}
             className={`rounded-md px-3 py-1.5 text-sm ${
-              active ? "bg-accent text-white" : "text-ink hover:bg-canvas"
+              active ? "bg-accent font-medium text-on-accent" : "text-ink hover:bg-accent-soft"
             }`}
           >
             {l.label}

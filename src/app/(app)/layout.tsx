@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { logoutAction } from "@/app/login/actions";
 import { Nav } from "@/components/nav";
+import logo from "@/assets/logo-wordmark.png";
 import { requireUser } from "@/lib/auth";
 import { personName } from "@/lib/format";
 
@@ -8,9 +10,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requireUser();
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-panel">
+      <header className="border-t-4 border-t-accent border-b border-line bg-panel">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" className="text-base font-semibold">Tiket IT</Link>
+          <Link href="/" className="flex items-center gap-3" aria-label="Tiket IT B&B Zipper, ke beranda">
+            <Image src={logo} alt="B&B Zipper" priority className="h-6 w-auto" />
+            <span className="border-l border-line pl-3 text-sm font-semibold">Tiket IT</span>
+          </Link>
           <Nav isAdmin={user.role === "admin"} />
           <div className="ml-auto flex items-center gap-3 text-sm">
             <span className="text-muted">{personName(user)}</span>

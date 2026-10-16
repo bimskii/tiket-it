@@ -43,7 +43,7 @@ export function Timeline({ comments, events }: { comments: CommentRow[]; events:
             <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
               <span className="font-medium">{personName(item.data.author)}</span>
               {item.data.author?.role === "admin" && (
-                <span className="rounded bg-accent/10 px-1.5 py-0.5 text-xs font-medium text-accent">Teknisi</span>
+                <span className="rounded bg-accent-soft px-1.5 py-0.5 text-xs font-medium text-accent-text">Teknisi</span>
               )}
               <time dateTime={item.at} className="text-xs text-muted">{formatDateTime(item.at)}</time>
             </div>

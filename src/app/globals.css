@@ -2,13 +2,17 @@
 
 @theme {
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --color-canvas: #f3f5f6;
+  /* Palet dari logo B&B Zipper: oranye #F58634 dan abu-abu #888. */
+  --color-canvas: #f7f5f3;
   --color-panel: #ffffff;
-  --color-ink: #16222c;
-  --color-muted: #55646f;
-  --color-line: #d5dce1;
-  --color-accent: #145a86;
-  --color-accent-strong: #0e4466;
+  --color-ink: #26211e;
+  --color-muted: #6a6560;
+  --color-line: #e2ddd8;
+  --color-accent: #f58634;
+  --color-accent-strong: #e07416;
+  --color-on-accent: #231a14;
+  --color-accent-text: #a34708;
+  --color-accent-soft: #fdebdd;
   --color-danger: #b42318;
   --color-danger-bg: #fdecea;
   --color-ok: #1b7a46;
@@ -20,7 +24,7 @@
     @apply bg-canvas text-ink antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-text);
     outline-offset: 2px;
   }
 }
@@ -42,10 +46,10 @@
     @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-accent text-white hover:bg-accent-strong;
+    @apply bg-accent text-on-accent hover:bg-accent-strong;
   }
   .btn-secondary {
-    @apply border border-line bg-white text-ink hover:bg-canvas;
+    @apply border border-line bg-white text-ink hover:border-accent hover:bg-accent-soft;
   }
 }
 

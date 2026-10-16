@@ -81,7 +81,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="space-y-5">
-      <Link href={isAdmin && !isOwner ? "/antrean" : "/tiket"} className="text-sm text-accent hover:underline">
+      <Link href={isAdmin && !isOwner ? "/antrean" : "/tiket"} className="text-sm text-accent-text hover:underline">
         ← Kembali
       </Link>
 
@@ -120,7 +120,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
                   return (
                     <li key={a.id} className="flex flex-wrap items-baseline gap-x-2">
                       {href ? (
-                        <a href={href} className="font-medium text-accent hover:underline break-all">{a.file_name}</a>
+                        <a href={href} className="font-medium text-accent-text hover:underline break-all">{a.file_name}</a>
                       ) : (
                         <span className="break-all">{a.file_name}</span>
                       )}

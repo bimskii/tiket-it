@@ -29,10 +29,10 @@ export function TicketList({
         </thead>
         <tbody className="divide-y divide-line">
           {tickets.map((t) => (
-            <tr key={t.id} className="hover:bg-canvas/60">
+            <tr key={t.id} className="hover:bg-accent-soft/50">
               <td className="px-4 py-3 whitespace-nowrap text-muted">{t.ticket_number}</td>
               <td className="max-w-xs px-4 py-3">
-                <Link href={`/tiket/${t.id}`} className="font-medium text-accent hover:underline">
+                <Link href={`/tiket/${t.id}`} className="font-medium text-accent-text hover:underline">
                   {t.title}
                 </Link>
               </td>

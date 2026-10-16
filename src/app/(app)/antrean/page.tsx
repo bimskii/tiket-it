@@ -55,7 +55,7 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
             href={x.key === "aktif" ? "/antrean" : `/antrean?f=${x.key}`}
             aria-current={filter === x.key ? "page" : undefined}
             className={`rounded-full border px-3 py-1 text-sm ${
-              filter === x.key ? "border-accent bg-accent text-white" : "border-line bg-white hover:bg-canvas"
+              filter === x.key ? "border-accent bg-accent font-medium text-on-accent" : "border-line bg-white hover:bg-accent-soft"
             }`}
           >
             {x.label}

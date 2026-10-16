@@ -127,7 +127,7 @@ export function CreateTicketForm({ categories, userId }: { categories: Pick<Cate
               <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-3 rounded bg-canvas px-3 py-1.5">
                 <span className="truncate">{f.name} <span className="text-muted">({formatBytes(f.size)})</span></span>
                 {!busy && !created && (
-                  <button type="button" className="text-accent hover:underline"
+                  <button type="button" className="text-accent-text hover:underline"
                     onClick={() => { setFiles(files.filter((_, j) => j !== i)); setFileError(null); }}>
                     Hapus
                   </button>
