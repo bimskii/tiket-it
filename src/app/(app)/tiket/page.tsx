@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
+import { RefreshButton } from "@/components/refresh-button";
 import { TicketList } from "@/components/ticket-list";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -29,7 +30,10 @@ export default async function MyTicketsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">Tiket saya</h1>
-        <Link href="/tiket/baru" className="btn btn-primary">Buat tiket</Link>
+        <div className="flex items-center gap-2">
+          <RefreshButton />
+          <Link href="/tiket/baru" className="btn btn-primary">Buat tiket</Link>
+        </div>
       </div>
       {tickets.length === 0 ? (
         <EmptyState

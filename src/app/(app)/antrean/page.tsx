@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
+import { RefreshButton } from "@/components/refresh-button";
 import { TicketList } from "@/components/ticket-list";
 import { requireAdmin } from "@/lib/auth";
 import { ACTIVE_STATUSES } from "@/lib/constants";
@@ -47,7 +48,10 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-semibold">Antrean tiket</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-semibold">Antrean tiket</h1>
+        <RefreshButton />
+      </div>
       <nav aria-label="Filter antrean" className="flex flex-wrap gap-2">
         {FILTERS.map((x) => (
           <Link
