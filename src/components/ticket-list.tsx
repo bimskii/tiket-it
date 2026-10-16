@@ -3,16 +3,35 @@ import { PriorityBadge, StatusBadge } from "@/components/badges";
 import { formatDateTime, personName } from "@/lib/format";
 import type { TicketRow } from "@/lib/types";
 
+export type SortHeader = { href: string; dir: "asc" | "desc" | null };
+
+function SortableTh({ label, sort }: { label: string; sort?: SortHeader }) {
+  if (!sort) return <th scope="col" className="px-4 py-3 font-medium">{label}</th>;
+  const ariaSort = sort.dir === "asc" ? "ascending" : sort.dir === "desc" ? "descending" : "none";
+  return (
+    <th scope="col" aria-sort={ariaSort} className="px-4 py-3 font-medium">
+      <Link href={sort.href} aria-label={`Urutkan berdasarkan ${label}`} className="inline-flex items-center gap-1 hover:text-ink">
+        {label}
+        <span aria-hidden="true" className={sort.dir ? "text-accent-text" : "opacity-50"}>
+          {sort.dir === "asc" ? "▲" : sort.dir === "desc" ? "▼" : "↕"}
+        </span>
+      </Link>
+    </th>
+  );
+}
+
 export function TicketList({
   tickets,
   showCreator = false,
   showAssignee = false,
   unreadIds = [],
+  sortHeaders,
 }: {
   tickets: TicketRow[];
   showCreator?: boolean;
   showAssignee?: boolean;
   unreadIds?: string[];
+  sortHeaders?: { no?: SortHeader; diperbarui?: SortHeader };
 }) {
   const unread = new Set(unreadIds);
   return (
@@ -20,14 +39,14 @@ export function TicketList({
       <table className="w-full min-w-[720px] text-left text-sm">
         <thead className="border-b border-line text-muted">
           <tr>
-            <th scope="col" className="px-4 py-3 font-medium">No. tiket</th>
+            <SortableTh label="No. tiket" sort={sortHeaders?.no} />
             <th scope="col" className="px-4 py-3 font-medium">Judul</th>
             <th scope="col" className="px-4 py-3 font-medium">Kategori</th>
             <th scope="col" className="px-4 py-3 font-medium">Prioritas</th>
             <th scope="col" className="px-4 py-3 font-medium">Status</th>
             {showCreator && <th scope="col" className="px-4 py-3 font-medium">Pemohon</th>}
             {showAssignee && <th scope="col" className="px-4 py-3 font-medium">Teknisi</th>}
-            <th scope="col" className="px-4 py-3 font-medium">Diperbarui</th>
+            <SortableTh label="Diperbarui" sort={sortHeaders?.diperbarui} />
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
