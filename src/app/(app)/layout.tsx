@@ -16,7 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/" aria-label="B&B Zipper, ke beranda">
               <Image src={logo} alt="B&B Zipper" priority className="h-6 w-auto" />
             </Link>
-            <span className="border-l border-line pl-3 text-sm font-semibold">Tiket IT</span>
+            <span className="border-l border-line pl-3 text-sm font-semibold">IT Helpdesk</span>
           </div>
           <Nav isAdmin={user.role === "admin"} />
           <div className="ml-auto flex items-center gap-3 text-sm">
