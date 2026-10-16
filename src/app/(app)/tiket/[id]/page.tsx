@@ -23,6 +23,10 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
   const supabase = await createClient();
   const isAdmin = user.role === "admin";
 
+  // Tandai dibaca SEBELUM memuat percakapan: balasan yang masuk sesudahnya tetap tampil sebagai baru.
+  // Best-effort: hasilnya sengaja diabaikan (gagal / tiket bukan milik pengguna tidak boleh memblokir halaman).
+  await supabase.rpc("mark_ticket_read", { p_ticket: id });
+
   const [ticketRes, commentsRes, eventsRes, attachmentsRes, adminsRes] = await Promise.all([
     supabase
       .from("tickets")

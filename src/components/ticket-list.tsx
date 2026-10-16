@@ -7,11 +7,14 @@ export function TicketList({
   tickets,
   showCreator = false,
   showAssignee = false,
+  unreadIds = [],
 }: {
   tickets: TicketRow[];
   showCreator?: boolean;
   showAssignee?: boolean;
+  unreadIds?: string[];
 }) {
+  const unread = new Set(unreadIds);
   return (
     <div className="panel overflow-x-auto">
       <table className="w-full min-w-[720px] text-left text-sm">
@@ -29,12 +32,20 @@ export function TicketList({
         </thead>
         <tbody className="divide-y divide-line">
           {tickets.map((t) => (
-            <tr key={t.id} className="hover:bg-accent-soft/50">
+            <tr key={t.id} className={unread.has(t.id) ? "bg-accent-soft/40 hover:bg-accent-soft/70" : "hover:bg-accent-soft/50"}>
               <td className="px-4 py-3 whitespace-nowrap text-muted">{t.ticket_number}</td>
               <td className="max-w-xs px-4 py-3">
-                <Link href={`/tiket/${t.id}`} className="font-medium text-accent-text hover:underline">
+                <Link
+                  href={`/tiket/${t.id}`}
+                  className={`${unread.has(t.id) ? "font-semibold" : "font-medium"} text-accent-text hover:underline`}
+                >
                   {t.title}
                 </Link>
+                {unread.has(t.id) && (
+                  <span className="ml-2 inline-flex rounded-full bg-accent px-2 py-0.5 text-xs font-medium whitespace-nowrap text-on-accent">
+                    Balasan baru
+                  </span>
+                )}
               </td>
               <td className="px-4 py-3">{t.category?.name ?? "—"}</td>
               <td className="px-4 py-3"><PriorityBadge priority={t.priority} /></td>

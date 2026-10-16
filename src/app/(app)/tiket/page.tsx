@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/empty-state";
 import { RefreshButton } from "@/components/refresh-button";
 import { TicketList } from "@/components/ticket-list";
 import { requireUser } from "@/lib/auth";
+import { getUnread } from "@/lib/unread";
 import { createClient } from "@/lib/supabase/server";
 import type { TicketRow } from "@/lib/types";
 
@@ -14,6 +15,7 @@ const LIMIT = 100;
 export default async function MyTicketsPage() {
   const user = await requireUser();
   const supabase = await createClient();
+  const unread = await getUnread();
   // Filter eksplisit: admin juga hanya melihat tiket buatannya sendiri di halaman ini.
   const { data, error } = await supabase
     .from("tickets")
@@ -43,7 +45,7 @@ export default async function MyTicketsPage() {
         />
       ) : (
         <>
-          <TicketList tickets={tickets} showAssignee />
+          <TicketList tickets={tickets} showAssignee unreadIds={unread.ids} />
           {tickets.length === LIMIT && (
             <p className="text-sm text-muted">Menampilkan {LIMIT} tiket terbaru.</p>
           )}

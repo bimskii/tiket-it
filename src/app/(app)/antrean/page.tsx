@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/empty-state";
 import { RefreshButton } from "@/components/refresh-button";
 import { TicketList } from "@/components/ticket-list";
 import { requireAdmin } from "@/lib/auth";
+import { getUnread } from "@/lib/unread";
 import { ACTIVE_STATUSES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
 import type { TicketRow } from "@/lib/types";
@@ -26,6 +27,7 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
   const filter: FilterKey = FILTERS.some((x) => x.key === f) ? (f as FilterKey) : "aktif";
 
   const supabase = await createClient();
+  const unread = await getUnread();
   let query = supabase
     .from("tickets")
     .select(
@@ -77,7 +79,7 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
         />
       ) : (
         <>
-          <TicketList tickets={tickets} showCreator showAssignee />
+          <TicketList tickets={tickets} showCreator showAssignee unreadIds={unread.ids} />
           {tickets.length === LIMIT && <p className="text-sm text-muted">Menampilkan {LIMIT} tiket teratas.</p>}
         </>
       )}

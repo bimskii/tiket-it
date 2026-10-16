@@ -5,9 +5,11 @@ import { Nav } from "@/components/nav";
 import logo from "@/assets/logo-wordmark.png";
 import { requireUser } from "@/lib/auth";
 import { personName } from "@/lib/format";
+import { getUnread } from "@/lib/unread";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
+  const unread = await getUnread();
   return (
     <div className="min-h-screen">
       <header className="border-t-4 border-t-accent border-b border-line bg-panel">
@@ -18,7 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </Link>
             <span className="border-l border-line pl-3 text-sm font-semibold">IT Helpdesk</span>
           </div>
-          <Nav isAdmin={user.role === "admin"} />
+          <Nav isAdmin={user.role === "admin"} unread={{ own: unread.own, other: unread.other }} />
           <div className="ml-auto flex items-center gap-3 text-sm">
             <span className="text-muted">{personName(user)}</span>
             <form action={logoutAction}>
