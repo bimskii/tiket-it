@@ -16,7 +16,7 @@ export function RefreshButton() {
       aria-busy={pending}
       onClick={() => startTransition(() => router.refresh())}
     >
-      {pending ? "Memuat…" : "Muat ulang"}
+      {pending ? "Memuat…" : "Perbarui"}
     </button>
   );
 }
