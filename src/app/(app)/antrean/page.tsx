@@ -15,6 +15,7 @@ const FILTERS = [
   { key: "belum", label: "Belum ditugaskan" },
   { key: "saya", label: "Ditugaskan ke saya" },
   { key: "selesai", label: "Selesai dan ditutup" },
+  { key: "semua", label: "Semua tiket" },
 ] as const;
 type FilterKey = (typeof FILTERS)[number]["key"];
 const LIMIT = 100;
@@ -32,7 +33,10 @@ export default async function QueuePage({ searchParams }: { searchParams: Promis
     )
     .limit(LIMIT);
 
-  if (filter === "selesai") {
+  if (filter === "semua") {
+    // Semua status; yang paling baru diperbarui di atas.
+    query = query.order("updated_at", { ascending: false });
+  } else if (filter === "selesai") {
     query = query.in("status", ["selesai", "ditutup"]).order("updated_at", { ascending: false });
   } else {
     query = query.in("status", ACTIVE_STATUSES);
