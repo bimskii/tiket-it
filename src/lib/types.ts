@@ -1,0 +1,56 @@
+import type { TicketPriority, TicketStatus, UserRole } from "./constants";
+
+export type Profile = {
+  id: string;
+  email: string;
+  full_name: string | null;
+  role: UserRole;
+};
+
+export type PersonRef = { full_name: string | null; email: string } | null;
+
+export type Category = { id: string; name: string; is_active: boolean };
+
+export type TicketRow = {
+  id: string;
+  ticket_number: string;
+  title: string;
+  status: TicketStatus;
+  priority: TicketPriority;
+  created_at: string;
+  updated_at: string;
+  category: { name: string } | null;
+  creator: PersonRef;
+  assignee: PersonRef;
+};
+
+export type TicketDetail = TicketRow & {
+  description: string;
+  created_by: string;
+  assigned_to: string | null;
+};
+
+export type CommentRow = {
+  id: string;
+  body: string;
+  created_at: string;
+  author: { full_name: string | null; email: string; role: UserRole } | null;
+};
+
+export type EventRow = {
+  id: string;
+  kind: "dibuat" | "status" | "penugasan";
+  from_value: string | null;
+  to_value: string | null;
+  created_at: string;
+  actor: PersonRef;
+};
+
+export type AttachmentRow = {
+  id: string;
+  storage_path: string;
+  file_name: string;
+  size_bytes: number;
+  created_at: string;
+  uploader: PersonRef;
+};

@@ -1,0 +1,64 @@
+import { z } from "zod";
+import { PRIORITIES, ROLES, STATUSES } from "./constants";
+
+export type FormState = {
+  ok?: boolean;
+  message?: string;
+  fieldErrors?: Record<string, string>;
+  values?: Record<string, string>;
+  ticketId?: string;
+};
+
+export function toFieldErrors(error: z.ZodError): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const key = String(issue.path[0] ?? "form");
+    if (!(key in out)) out[key] = issue.message;
+  }
+  return out;
+}
+
+export const loginSchema = z.object({
+  email: z.string().trim().pipe(z.email("Masukkan alamat email yang valid.")),
+  password: z.string().min(1, "Kata sandi wajib diisi.").max(200),
+});
+
+export const ticketSchema = z.object({
+  title: z.string().trim().min(5, "Judul minimal 5 karakter.").max(150, "Judul maksimal 150 karakter."),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Deskripsi minimal 10 karakter.")
+    .max(5000, "Deskripsi maksimal 5.000 karakter."),
+  category_id: z.uuid("Pilih kategori."),
+  priority: z.enum(PRIORITIES, "Pilih prioritas."),
+});
+
+export const commentSchema = z.object({
+  ticket_id: z.uuid(),
+  body: z.string().trim().min(1, "Balasan tidak boleh kosong.").max(5000, "Balasan maksimal 5.000 karakter."),
+});
+
+export const statusSchema = z.object({
+  ticket_id: z.uuid(),
+  status: z.enum(STATUSES, "Status tidak valid."),
+});
+
+export const assignSchema = z.object({
+  ticket_id: z.uuid(),
+  assignee: z.union([z.literal("self"), z.literal("none"), z.uuid()]),
+});
+
+export const categorySchema = z.object({
+  name: z.string().trim().min(2, "Nama kategori minimal 2 karakter.").max(60, "Nama kategori maksimal 60 karakter."),
+});
+
+export const categoryUpdateSchema = categorySchema.extend({
+  id: z.uuid(),
+  is_active: z.enum(["true", "false"]),
+});
+
+export const roleSchema = z.object({
+  user_id: z.uuid(),
+  role: z.enum(ROLES, "Peran tidak valid."),
+});

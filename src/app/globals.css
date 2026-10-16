@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-canvas: #f3f5f6;
+  --color-panel: #ffffff;
+  --color-ink: #16222c;
+  --color-muted: #55646f;
+  --color-line: #d5dce1;
+  --color-accent: #145a86;
+  --color-accent-strong: #0e4466;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-ok: #1b7a46;
+  --color-ok-bg: #e3f4ea;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .field {
+    @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 disabled:bg-canvas;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-strong;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:bg-canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
