@@ -11,13 +11,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <header className="border-t-4 border-t-accent border-b border-line bg-panel">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3" aria-label="Tiket IT B&B Zipper, ke beranda">
-            <Image src={logo} alt="B&B Zipper" priority className="h-6 w-auto" />
-            <span className="border-l border-line pl-3 text-sm font-semibold">Tiket IT</span>
-          </Link>
-          <Nav isAdmin={user.role === "admin"} />
-          <div className="ml-auto flex items-center gap-3 text-sm">
+        <div className="flex items-center gap-3">
+  <Link href="/" aria-label="B&B Zipper, ke beranda">
+    <Image src={logo} alt="B&B Zipper" priority className="h-6 w-auto" />
+  </Link>
+  <span className="border-l border-line pl-3 text-sm font-semibold">Tiket IT</span>
+</div>
             <span className="text-muted">{personName(user)}</span>
             <form action={logoutAction}>
               <button type="submit" className="btn btn-secondary">Keluar</button>
