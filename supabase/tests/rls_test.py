@@ -1,4 +1,4 @@
-import pgserver, subprocess
+import pgserver, subprocess, re
 srv = pgserver.get_server("/tmp/pgtest/data", cleanup_mode=None)
 A="11111111-1111-1111-1111-111111111111"; B="22222222-2222-2222-2222-222222222222"; ADM="33333333-3333-3333-3333-333333333333"
 results=[]
@@ -172,4 +172,22 @@ r = q(f"insert into storage.objects(bucket_id,name) values ('request-attachments
 check("pemilik tidak bisa menambah foto setelah request selesai", "row-level security" in r.lower(), r)
 r = q(f"insert into storage.objects(bucket_id,name) values ('request-attachments','{rid}/ffffffff-ffff-ffff-ffff-ffffffffffff.jpg')", ADM)
 check("admin tetap bisa menambah foto", "INSERT 0 1" in r, r)
+
+# ---------- 0005: catatan admin ----------
+r = q(f"update public.requests set admin_note='Saya ubah sendiri' where id='{rid}' returning id", A)
+check("karyawan tidak bisa mengisi catatan admin", "(0 rows)" in r, r)
+r = q(f"update public.requests set admin_note_at=now() where id='{rid}'", A)
+check("karyawan tidak bisa memalsukan admin_note_at", "permission denied" in r.lower(), r)
+r = q(f"update public.requests set admin_note_at=now() where id='{rid}'", ADM)
+check("admin pun tidak bisa mengisi admin_note_at langsung (hanya trigger)", "permission denied" in r.lower(), r)
+r = q(f"update public.requests set admin_note='Menunggu stok mouse baru, estimasi 3 hari kerja' where id='{rid}' returning admin_note_by='{ADM}' as oleh_admin, admin_note_at is not null as ada_waktu", ADM)
+check("admin menyimpan catatan -> penulis & waktu diisi trigger", "(1 row)" in r and re.search(r"t\s*\|\s*t", r) is not None, r)
+check("pemilik dapat membaca catatan admin", "estimasi 3 hari" in q(f"select admin_note from public.requests where id='{rid}'", A))
+check("karyawan lain tidak melihat request/catatan itu", "(0 rows)" in q(f"select admin_note from public.requests where id='{rid}'", B))
+r = q(f"update public.requests set admin_note=repeat('x',2001) where id='{rid}'", ADM)
+check("catatan > 2000 karakter ditolak", "check constraint" in r.lower(), r)
+r = q(f"update public.requests set admin_note='   ' where id='{rid}'", ADM)
+check("catatan hanya spasi ditolak", "check constraint" in r.lower(), r)
+r = q(f"update public.requests set admin_note=null where id='{rid}' returning admin_note_at is null as kosong, admin_note_by is null as kosong2", ADM)
+check("mengosongkan catatan -> waktu & penulis ikut kosong", "(1 row)" in r and re.search(r"t\s*\|\s*t", r) is not None, r)
 print(f"\n{sum(results)}/{len(results)} lulus")

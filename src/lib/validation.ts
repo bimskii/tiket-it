@@ -80,3 +80,9 @@ export const requestStatusSchema = z.object({
   request_id: z.uuid(),
   status: z.enum(REQUEST_STATUSES, "Status tidak valid."),
 });
+
+export const requestNoteSchema = z.object({
+  request_id: z.uuid(),
+  // Boleh kosong: kosong berarti catatan dihapus.
+  note: z.string().trim().max(2000, "Catatan maksimal 2.000 karakter."),
+});

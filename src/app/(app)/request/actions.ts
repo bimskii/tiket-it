@@ -4,7 +4,13 @@ import { revalidatePath } from "next/cache";
 import { getAdminOrNull, getCurrentUser } from "@/lib/auth";
 import { friendlyDbError } from "@/lib/db-errors";
 import { createClient } from "@/lib/supabase/server";
-import { requestSchema, requestStatusSchema, toFieldErrors, type FormState } from "@/lib/validation";
+import {
+  requestNoteSchema,
+  requestSchema,
+  requestStatusSchema,
+  toFieldErrors,
+  type FormState,
+} from "@/lib/validation";
 
 /** Dipanggil langsung dari form klien agar foto bisa diunggah setelah request tercatat. */
 export async function createRequestAction(formData: FormData): Promise<FormState> {
@@ -50,4 +56,27 @@ export async function updateRequestStatusAction(_prev: FormState, formData: Form
   revalidatePath("/request");
   revalidatePath(`/request/${parsed.data.request_id}`);
   return { ok: true, message: parsed.data.status === "selesai" ? "Request ditandai selesai." : "Request dikembalikan ke belum selesai." };
+}
+
+export async function updateRequestNoteAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!(await getAdminOrNull())) return { message: "Hanya admin yang dapat menulis catatan." };
+
+  const parsed = requestNoteSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    return { fieldErrors: toFieldErrors(parsed.error), values: { note: String(formData.get("note") ?? "") } };
+  }
+
+  const note = parsed.data.note === "" ? null : parsed.data.note;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("requests")
+    .update({ admin_note: note })
+    .eq("id", parsed.data.request_id)
+    .select("id");
+  if (error) return { message: friendlyDbError(error) };
+  if (!data?.length) return { message: "Request tidak ditemukan atau Anda tidak berhak mengubahnya." };
+
+  revalidatePath("/request");
+  revalidatePath(`/request/${parsed.data.request_id}`);
+  return { ok: true, message: note ? "Catatan disimpan." : "Catatan dihapus." };
 }

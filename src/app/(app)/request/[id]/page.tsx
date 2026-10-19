@@ -9,6 +9,7 @@ import { formatBytes, formatDateTime, personName } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { RequestDetail, RequestPhotoRow } from "@/lib/types";
 import { AddRequestPhoto } from "./add-photo";
+import { RequestNoteForm } from "./note-form";
 import { RequestStatusPanel } from "./status-panel";
 
 export const metadata: Metadata = { title: "Detail request" };
@@ -25,7 +26,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
     supabase
       .from("requests")
       .select(
-        "id, request_number, requester_name, division, description, status, created_by, created_at, updated_at, completed_at, category:request_categories(name), creator:profiles!requests_created_by_fkey(full_name, email)",
+        "id, request_number, requester_name, division, description, status, created_by, created_at, updated_at, completed_at, admin_note, admin_note_at, category:request_categories(name), creator:profiles!requests_created_by_fkey(full_name, email), note_author:profiles!requests_admin_note_by_fkey(full_name, email)",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -77,6 +78,22 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           <section aria-labelledby="desc-h" className="panel p-4">
             <h2 id="desc-h" className="mb-2 text-sm font-semibold">Deskripsi</h2>
             <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{request.description}</p>
+          </section>
+
+          <section aria-labelledby="note-h" className="panel p-4">
+            <h2 id="note-h" className="mb-2 text-sm font-semibold">Catatan admin</h2>
+            {request.admin_note && request.admin_note_at && (
+              <p className="mb-2 text-xs text-muted">
+                Ditulis oleh {personName(request.note_author)} · {formatDateTime(request.admin_note_at)}
+              </p>
+            )}
+            {isAdmin ? (
+              <RequestNoteForm requestId={request.id} note={request.admin_note ?? ""} />
+            ) : request.admin_note ? (
+              <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{request.admin_note}</p>
+            ) : (
+              <p className="text-sm text-muted">Belum ada catatan dari admin.</p>
+            )}
           </section>
 
           <section aria-labelledby="photo-h" className="panel p-4">

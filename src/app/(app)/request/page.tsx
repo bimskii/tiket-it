@@ -12,7 +12,7 @@ import { RequestForm } from "./request-form";
 export const metadata: Metadata = { title: "Request" };
 
 const SELECT =
-  "id, request_number, requester_name, division, status, created_at, updated_at, completed_at, category:request_categories(name)";
+  "id, request_number, requester_name, division, status, created_at, updated_at, completed_at, admin_note_at, category:request_categories(name)";
 const LIMIT = 100;
 
 const FILTERS = [

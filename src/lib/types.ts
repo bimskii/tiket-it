@@ -64,11 +64,14 @@ export type RequestRow = {
   created_at: string;
   updated_at: string;
   completed_at: string | null;
+  admin_note_at: string | null;
   category: { name: string } | null;
 };
 
 export type RequestDetail = RequestRow & {
   description: string;
+  admin_note: string | null;
+  note_author: PersonRef;
   created_by: string;
   creator: PersonRef;
 };

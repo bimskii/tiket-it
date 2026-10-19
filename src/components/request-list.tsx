@@ -24,6 +24,11 @@ export function RequestList({ requests, showRequester = false }: { requests: Req
                 <Link href={`/request/${r.id}`} className="font-medium text-accent-text hover:underline">
                   {r.request_number}
                 </Link>
+                {r.admin_note_at && (
+                  <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium whitespace-nowrap text-accent-text">
+                    Ada catatan
+                  </span>
+                )}
               </td>
               {showRequester && (
                 <td className="px-4 py-3">
