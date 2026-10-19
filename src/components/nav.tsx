@@ -7,11 +7,16 @@ import { createClient } from "@/lib/supabase/client";
 
 type Counts = { own: number; other: number };
 
-const userLinks = [{ href: "/tiket", label: "Tiket saya", badge: "own" as const }];
+const userLinks = [
+  { href: "/tiket", label: "Tiket saya", badge: "own" as const },
+  { href: "/request", label: "Request", badge: null },
+];
 const adminLinks = [
   { href: "/antrean", label: "Antrean", badge: "other" as const },
   { href: "/tiket", label: "Tiket saya", badge: "own" as const },
+  { href: "/request", label: "Request", badge: null },
   { href: "/kategori", label: "Kategori", badge: null },
+  { href: "/kategori-request", label: "Kategori request", badge: null },
   { href: "/pengguna", label: "Pengguna", badge: null },
 ];
 

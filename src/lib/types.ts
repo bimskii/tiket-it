@@ -54,3 +54,30 @@ export type AttachmentRow = {
   created_at: string;
   uploader: PersonRef;
 };
+
+export type RequestRow = {
+  id: string;
+  request_number: string;
+  requester_name: string;
+  division: string;
+  status: "belum" | "selesai";
+  created_at: string;
+  updated_at: string;
+  completed_at: string | null;
+  category: { name: string } | null;
+};
+
+export type RequestDetail = RequestRow & {
+  description: string;
+  created_by: string;
+  creator: PersonRef;
+};
+
+export type RequestPhotoRow = {
+  id: string;
+  storage_path: string;
+  file_name: string;
+  size_bytes: number;
+  created_at: string;
+  uploader: PersonRef;
+};

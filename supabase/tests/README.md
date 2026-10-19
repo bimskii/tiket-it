@@ -1,7 +1,7 @@
 # Uji RLS lokal (opsional)
 
-Menjalankan kedua migration di Postgres embedded dengan stub skema `auth`/`storage`, lalu 32 skenario
-(isolasi antar karyawan, eskalasi peran, kolom terkunci, trigger, kebijakan storage).
+Menjalankan kedua migration di Postgres embedded dengan stub skema `auth`/`storage`, lalu 65 skenario
+(isolasi antar karyawan, eskalasi peran, kolom terkunci, trigger, kebijakan storage, penanda balasan baru, request perangkat).
 
     pip install pgserver
     mkdir -p /tmp/pgtest && cp stub_supabase.sql /tmp/pgtest/stub.sql

@@ -37,3 +37,19 @@ export const ATTACHMENT_TYPES: Record<string, string> = {
   "text/plain": "txt",
 };
 export const ATTACHMENT_ACCEPT = Object.keys(ATTACHMENT_TYPES).join(",");
+
+// Request perangkat (penggantian hardware/peripheral, maintenance)
+export const REQUEST_STATUSES = ["belum", "selesai"] as const;
+export type RequestStatus = (typeof REQUEST_STATUSES)[number];
+export const REQUEST_STATUS_LABEL: Record<RequestStatus, string> = {
+  belum: "Belum selesai",
+  selesai: "Selesai",
+};
+export const REQUEST_BUCKET = "request-attachments";
+export const REQUEST_PHOTO_MAX_FILES = 5;
+export const REQUEST_PHOTO_TYPES: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+};
+export const REQUEST_PHOTO_ACCEPT = Object.keys(REQUEST_PHOTO_TYPES).join(",");

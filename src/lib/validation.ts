@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PRIORITIES, ROLES, STATUSES } from "./constants";
+import { PRIORITIES, REQUEST_STATUSES, ROLES, STATUSES } from "./constants";
 
 export type FormState = {
   ok?: boolean;
@@ -7,6 +7,8 @@ export type FormState = {
   fieldErrors?: Record<string, string>;
   values?: Record<string, string>;
   ticketId?: string;
+  requestId?: string;
+  requestNumber?: string;
 };
 
 export function toFieldErrors(error: z.ZodError): Record<string, string> {
@@ -61,4 +63,20 @@ export const categoryUpdateSchema = categorySchema.extend({
 export const roleSchema = z.object({
   user_id: z.uuid(),
   role: z.enum(ROLES, "Peran tidak valid."),
+});
+
+export const requestSchema = z.object({
+  requester_name: z.string().trim().min(2, "Nama minimal 2 karakter.").max(100, "Nama maksimal 100 karakter."),
+  division: z.string().trim().min(2, "Divisi minimal 2 karakter.").max(80, "Divisi maksimal 80 karakter."),
+  category_id: z.uuid("Pilih kategori permintaan."),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Deskripsi minimal 10 karakter.")
+    .max(5000, "Deskripsi maksimal 5.000 karakter."),
+});
+
+export const requestStatusSchema = z.object({
+  request_id: z.uuid(),
+  status: z.enum(REQUEST_STATUSES, "Status tidak valid."),
 });

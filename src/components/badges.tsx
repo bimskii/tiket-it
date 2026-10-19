@@ -1,4 +1,11 @@
-import { PRIORITY_LABEL, STATUS_LABEL, type TicketPriority, type TicketStatus } from "@/lib/constants";
+import {
+  PRIORITY_LABEL,
+  REQUEST_STATUS_LABEL,
+  STATUS_LABEL,
+  type RequestStatus,
+  type TicketPriority,
+  type TicketStatus,
+} from "@/lib/constants";
 
 const statusStyle: Record<TicketStatus, string> = {
   baru: "bg-sky-100 text-sky-900",
@@ -23,4 +30,13 @@ export function StatusBadge({ status }: { status: TicketStatus }) {
 
 export function PriorityBadge({ priority }: { priority: TicketPriority }) {
   return <span className={`${base} ${priorityStyle[priority]}`}>{PRIORITY_LABEL[priority]}</span>;
+}
+
+const requestStatusStyle: Record<RequestStatus, string> = {
+  belum: "bg-amber-100 text-amber-900",
+  selesai: "bg-emerald-100 text-emerald-900",
+};
+
+export function RequestStatusBadge({ status }: { status: RequestStatus }) {
+  return <span className={`${base} ${requestStatusStyle[status]}`}>{REQUEST_STATUS_LABEL[status]}</span>;
 }
