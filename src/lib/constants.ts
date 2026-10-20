@@ -39,10 +39,12 @@ export const ATTACHMENT_TYPES: Record<string, string> = {
 export const ATTACHMENT_ACCEPT = Object.keys(ATTACHMENT_TYPES).join(",");
 
 // Request perangkat (penggantian hardware/peripheral, maintenance)
-export const REQUEST_STATUSES = ["belum", "selesai"] as const;
+export const REQUEST_STATUSES = ["menunggu", "diterima", "ditolak", "selesai"] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 export const REQUEST_STATUS_LABEL: Record<RequestStatus, string> = {
-  belum: "Belum selesai",
+  menunggu: "Menunggu keputusan",
+  diterima: "Diterima",
+  ditolak: "Ditolak",
   selesai: "Selesai",
 };
 export const REQUEST_BUCKET = "request-attachments";

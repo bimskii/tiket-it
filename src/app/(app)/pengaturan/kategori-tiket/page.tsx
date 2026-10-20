@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Category } from "@/lib/types";
 import { CategoryCreateForm, CategoryRow } from "./category-forms";
 
-export const metadata: Metadata = { title: "Kategori" };
+export const metadata: Metadata = { title: "Kategori tiket" };
 
 export default async function CategoriesPage() {
   await requireAdmin();
@@ -16,7 +16,7 @@ export default async function CategoriesPage() {
 
   return (
     <div className="max-w-2xl space-y-5">
-      <h1 className="text-xl font-semibold">Kategori</h1>
+      <h2 className="text-lg font-semibold">Kategori tiket</h2>
       <p className="text-sm text-muted">
         Kategori nonaktif tidak muncul di formulir tiket baru, tetapi tiket lama tetap menampilkannya. Kategori tidak dihapus agar riwayat tiket tetap utuh.
       </p>

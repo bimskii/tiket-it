@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { logoutAction } from "@/app/login/actions";
 import { Nav } from "@/components/nav";
+import { ProfileBanner } from "@/components/profile-banner";
 import logo from "@/assets/logo-wordmark.png";
 import { requireUser } from "@/lib/auth";
 import { personName } from "@/lib/format";
+import { isProfileComplete } from "@/lib/profile";
 import { getUnread } from "@/lib/unread";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -22,14 +24,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
           <Nav isAdmin={user.role === "admin"} unread={{ own: unread.own, other: unread.other }} />
           <div className="ml-auto flex items-center gap-3 text-sm">
-            <span className="text-muted">{personName(user)}</span>
+            <Link href="/profil" className="max-w-40 truncate text-ink hover:underline" aria-label={`Profil: ${personName(user)}`}>
+              {personName(user)}
+            </Link>
             <form action={logoutAction}>
               <button type="submit" className="btn btn-secondary">Keluar</button>
             </form>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-5xl px-4 py-6">
+        {!isProfileComplete(user) && <ProfileBanner />}
+        {children}
+      </main>
     </div>
   );
 }

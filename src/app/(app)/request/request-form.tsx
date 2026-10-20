@@ -14,10 +14,12 @@ export function RequestForm({
   categories,
   userId,
   defaultName,
+  defaultDivision,
 }: {
   categories: Pick<Category, "id" | "name">[];
   userId: string;
   defaultName: string;
+  defaultDivision: string;
 }) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -88,7 +90,7 @@ export function RequestForm({
         </div>
         <div>
           <label htmlFor="division" className="label">Divisi</label>
-          <input id="division" name="division" required maxLength={80} className="field" placeholder="Contoh: Produksi"
+          <input id="division" name="division" required maxLength={80} className="field" placeholder="Contoh: Produksi" defaultValue={defaultDivision}
             aria-invalid={Boolean(fe.division)} aria-describedby={fe.division ? "division-error" : undefined} />
           <FieldError id="division-error" message={fe.division} />
         </div>

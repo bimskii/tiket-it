@@ -23,6 +23,6 @@ export async function setRoleAction(_prev: FormState, formData: FormData): Promi
   if (error) return { message: friendlyDbError(error) };
   if (!data?.length) return { message: "Pengguna tidak ditemukan." };
 
-  revalidatePath("/pengguna");
+  revalidatePath("/pengaturan/pengguna");
   return { ok: true, message: "Peran diperbarui." };
 }

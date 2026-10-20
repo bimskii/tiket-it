@@ -79,6 +79,8 @@ export const requestSchema = z.object({
 export const requestStatusSchema = z.object({
   request_id: z.uuid(),
   status: z.enum(REQUEST_STATUSES, "Status tidak valid."),
+  // Wajib diisi bila status = ditolak (diperiksa di server action dan dijaga constraint database).
+  note: z.string().trim().max(2000, "Alasan maksimal 2.000 karakter.").optional(),
 });
 
 export const requestNoteSchema = z.object({
@@ -86,3 +88,19 @@ export const requestNoteSchema = z.object({
   // Boleh kosong: kosong berarti catatan dihapus.
   note: z.string().trim().max(2000, "Catatan maksimal 2.000 karakter."),
 });
+
+// Nomor HP: spasi, titik, tanda hubung, dan kurung dibuang; sisanya harus 8-15 digit (boleh diawali +).
+const phoneSchema = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/[\s().-]/g, ""))
+  .pipe(z.string().regex(/^\+?[0-9]{8,15}$/, "Nomor HP tidak valid. Contoh: 081234567890 atau +6281234567890."));
+
+export const employeeProfileSchema = z.object({
+  full_name: z.string().trim().min(2, "Nama minimal 2 karakter.").max(100, "Nama maksimal 100 karakter."),
+  phone: phoneSchema,
+  division: z.string().trim().min(2, "Divisi minimal 2 karakter.").max(80, "Divisi maksimal 80 karakter."),
+});
+
+// Admin tidak punya divisi (otomatis IT).
+export const adminProfileSchema = employeeProfileSchema.omit({ division: true });

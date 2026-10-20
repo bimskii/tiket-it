@@ -19,7 +19,7 @@ export async function createRequestCategoryAction(_prev: FormState, formData: Fo
   if (error) {
     return { message: error.code === "23505" ? DUPLICATE : friendlyDbError(error), values: { name: parsed.data.name } };
   }
-  revalidatePath("/kategori-request");
+  revalidatePath("/pengaturan/kategori-request");
   revalidatePath("/request");
   return { ok: true, message: "Kategori request ditambahkan." };
 }
@@ -37,7 +37,7 @@ export async function updateRequestCategoryAction(_prev: FormState, formData: Fo
     .select("id");
   if (error) return { message: error.code === "23505" ? DUPLICATE : friendlyDbError(error) };
   if (!data?.length) return { message: "Kategori request tidak ditemukan." };
-  revalidatePath("/kategori-request");
+  revalidatePath("/pengaturan/kategori-request");
   revalidatePath("/request");
   return { ok: true, message: "Tersimpan." };
 }

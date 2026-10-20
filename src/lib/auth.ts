@@ -11,7 +11,7 @@ export const getCurrentUser = cache(async (): Promise<Profile | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, email, full_name, role")
+    .select("id, email, full_name, role, phone, division")
     .eq("id", data.claims.sub)
     .maybeSingle();
 

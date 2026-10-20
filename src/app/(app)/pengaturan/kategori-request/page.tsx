@@ -16,7 +16,7 @@ export default async function RequestCategoriesPage() {
 
   return (
     <div className="max-w-2xl space-y-5">
-      <h1 className="text-xl font-semibold">Kategori request</h1>
+      <h2 className="text-lg font-semibold">Kategori request</h2>
       <p className="text-sm text-muted">
         Kategori yang dipilih karyawan di form Request. Kategori nonaktif tidak muncul di form, tetapi request lama tetap menampilkannya. Kategori tidak dihapus agar riwayat request tetap utuh.
       </p>

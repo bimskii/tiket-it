@@ -26,7 +26,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
     supabase
       .from("requests")
       .select(
-        "id, request_number, requester_name, division, description, status, created_by, created_at, updated_at, completed_at, admin_note, admin_note_at, category:request_categories(name), creator:profiles!requests_created_by_fkey(full_name, email), note_author:profiles!requests_admin_note_by_fkey(full_name, email)",
+        "id, request_number, requester_name, division, description, status, created_by, created_at, updated_at, completed_at, admin_note, admin_note_at, category:request_categories(name), creator:profiles!requests_created_by_fkey(full_name, email), note_author:profiles!requests_admin_note_by_fkey(full_name, email), decided_at, decider:profiles!requests_decided_by_fkey(full_name, email)",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -54,11 +54,11 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
     for (const s of signed ?? []) if (s.path && s.signedUrl) urlByPath.set(s.path, s.signedUrl);
   }
 
-  const canAddPhoto = isAdmin || (request.created_by === user.id && request.status === "belum");
+  const canAddPhoto = isAdmin || (request.created_by === user.id && (request.status === "menunggu" || request.status === "diterima"));
 
   return (
     <div className="space-y-5">
-      <Link href="/request" className="text-sm text-accent-text hover:underline">← Kembali</Link>
+      <Link href={isAdmin ? "/dashboard?tab=request" : "/request"} className="text-sm text-accent-text hover:underline">← Kembali</Link>
 
       <div className="grid gap-6 md:grid-cols-[1fr_16rem]">
         <div className="min-w-0 space-y-6">
@@ -71,6 +71,14 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
               <dt className="text-muted">Divisi</dt><dd>{request.division}</dd>
               <dt className="text-muted">Akun pengaju</dt><dd className="break-all">{request.creator?.email ?? "—"}</dd>
               <dt className="text-muted">Diajukan</dt><dd>{formatDateTime(request.created_at)}</dd>
+              {request.decided_at && (
+                <>
+                  <dt className="text-muted">Keputusan</dt>
+                  <dd>
+                    {request.status === "ditolak" ? "Ditolak" : "Diterima"} oleh {personName(request.decider)} · {formatDateTime(request.decided_at)}
+                  </dd>
+                </>
+              )}
               {request.completed_at && (<><dt className="text-muted">Selesai pada</dt><dd>{formatDateTime(request.completed_at)}</dd></>)}
             </dl>
           </header>
@@ -81,7 +89,9 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
           </section>
 
           <section aria-labelledby="note-h" className="panel p-4">
-            <h2 id="note-h" className="mb-2 text-sm font-semibold">Catatan admin</h2>
+            <h2 id="note-h" className="mb-2 text-sm font-semibold">
+              {request.status === "ditolak" ? "Alasan penolakan" : "Catatan admin"}
+            </h2>
             {request.admin_note && request.admin_note_at && (
               <p className="mb-2 text-xs text-muted">
                 Ditulis oleh {personName(request.note_author)} · {formatDateTime(request.admin_note_at)}

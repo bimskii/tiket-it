@@ -1,10 +1,12 @@
-import type { TicketPriority, TicketStatus, UserRole } from "./constants";
+import type { RequestStatus, TicketPriority, TicketStatus, UserRole } from "./constants";
 
 export type Profile = {
   id: string;
   email: string;
   full_name: string | null;
   role: UserRole;
+  phone: string | null;
+  division: string | null;
 };
 
 export type PersonRef = { full_name: string | null; email: string } | null;
@@ -60,7 +62,7 @@ export type RequestRow = {
   request_number: string;
   requester_name: string;
   division: string;
-  status: "belum" | "selesai";
+  status: RequestStatus;
   created_at: string;
   updated_at: string;
   completed_at: string | null;
@@ -72,6 +74,8 @@ export type RequestDetail = RequestRow & {
   description: string;
   admin_note: string | null;
   note_author: PersonRef;
+  decided_at: string | null;
+  decider: PersonRef;
   created_by: string;
   creator: PersonRef;
 };

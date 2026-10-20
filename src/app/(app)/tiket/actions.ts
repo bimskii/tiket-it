@@ -18,7 +18,7 @@ const NOT_ALLOWED = "Tiket tidak ditemukan atau Anda tidak berhak melakukan tind
 
 function refresh(ticketId?: string) {
   revalidatePath("/tiket");
-  revalidatePath("/antrean");
+  revalidatePath("/dashboard");
   if (ticketId) revalidatePath(`/tiket/${ticketId}`);
 }
 

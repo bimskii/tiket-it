@@ -85,7 +85,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="space-y-5">
-      <Link href={isAdmin && !isOwner ? "/antrean" : "/tiket"} className="text-sm text-accent-text hover:underline">
+      <Link href={isAdmin && !isOwner ? "/dashboard" : "/tiket"} className="text-sm text-accent-text hover:underline">
         ← Kembali
       </Link>
 

@@ -19,7 +19,7 @@ export async function createCategoryAction(_prev: FormState, formData: FormData)
       values: { name: parsed.data.name },
     };
   }
-  revalidatePath("/kategori");
+  revalidatePath("/pengaturan/kategori-tiket");
   return { ok: true, message: "Kategori ditambahkan." };
 }
 
@@ -38,6 +38,6 @@ export async function updateCategoryAction(_prev: FormState, formData: FormData)
     return { message: error.code === "23505" ? "Kategori dengan nama itu sudah ada." : friendlyDbError(error) };
   }
   if (!data?.length) return { message: "Kategori tidak ditemukan." };
-  revalidatePath("/kategori");
+  revalidatePath("/pengaturan/kategori-tiket");
   return { ok: true, message: "Tersimpan." };
 }

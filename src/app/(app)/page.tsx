@@ -3,5 +3,5 @@ import { requireUser } from "@/lib/auth";
 
 export default async function HomePage() {
   const user = await requireUser();
-  redirect(user.role === "admin" ? "/antrean" : "/tiket");
+  redirect(user.role === "admin" ? "/dashboard" : "/tiket");
 }

@@ -33,7 +33,9 @@ export function PriorityBadge({ priority }: { priority: TicketPriority }) {
 }
 
 const requestStatusStyle: Record<RequestStatus, string> = {
-  belum: "bg-amber-100 text-amber-900",
+  menunggu: "bg-amber-100 text-amber-900",
+  diterima: "bg-sky-100 text-sky-900",
+  ditolak: "bg-red-100 text-red-800",
   selesai: "bg-emerald-100 text-emerald-900",
 };
 
