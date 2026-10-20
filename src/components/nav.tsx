@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { UNREAD_EVENT } from "@/components/unread-sync";
 import { createClient } from "@/lib/supabase/client";
 
 type Counts = { own: number; other: number };
@@ -39,9 +40,11 @@ export function Nav({ isAdmin, unread }: { isAdmin: boolean; unread: Counts }) {
       if (document.visibilityState === "visible") load();
     };
     document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener(UNREAD_EVENT, load);
     return () => {
       cancelled = true;
       document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener(UNREAD_EVENT, load);
     };
   }, [pathname]);
 

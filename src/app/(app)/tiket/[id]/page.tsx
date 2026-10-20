@@ -9,6 +9,7 @@ import { ATTACHMENT_BUCKET } from "@/lib/constants";
 import { formatBytes, formatDateTime, personName } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { AttachmentRow, CommentRow, EventRow, TicketDetail } from "@/lib/types";
+import { UnreadSync } from "@/components/unread-sync";
 import { AddAttachment } from "./add-attachment";
 import { AdminPanel } from "./admin-panel";
 import { CommentForm } from "./comment-form";
@@ -85,6 +86,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="space-y-5">
+      <UnreadSync key={ticket.id} ticketId={ticket.id} />
       <Link href={isAdmin && !isOwner ? "/dashboard" : "/tiket"} className="text-sm text-accent-text hover:underline">
         ← Kembali
       </Link>
