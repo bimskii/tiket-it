@@ -37,11 +37,10 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-function Signature({ role, name, hint }: { role: string; name?: string; hint?: string }) {
+function Signature({ role, name }: { role: string; name?: string }) {
   return (
     <div className="break-inside-avoid text-center">
       <p className="font-medium">{role}</p>
-      {hint && <p className="text-xs text-neutral-600">{hint}</p>}
       <div className="h-24" aria-hidden="true" />
       <p className="border-t border-neutral-800 pt-1 font-medium">{name ? name : "\u00a0"}</p>
       <p className="mt-2 text-xs text-neutral-600">Tanggal: ..........................</p>
@@ -130,10 +129,9 @@ export default async function PrintRequestPage({ params }: { params: Promise<{ i
           </section>
         )}
 
-        <section className="mt-8 grid grid-cols-3 gap-6" aria-label="Tanda tangan">
+        <section className="mx-auto mt-8 grid max-w-[150mm] grid-cols-2 gap-16" aria-label="Tanda tangan">
           <Signature role="Pemohon" name={req.requester_name} />
-          <Signature role="Atasan / Kepala Divisi" hint="Mengetahui" />
-          <Signature role="Admin IT" name={personName(req.decider)} hint="Menyetujui" />
+          <Signature role="Petugas IT" name={personName(req.decider)} />
         </section>
 
         <footer className="mt-8 border-t border-neutral-300 pt-2 text-[11px] text-neutral-500">
