@@ -88,7 +88,7 @@ export default async function PrintRequestPage({ params }: { params: Promise<{ i
         <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-4">
           <Image src={logo} alt="B&B Zipper" priority className="h-9 w-auto" />
           <div className="text-right">
-            <h1 className="text-lg font-bold tracking-wide uppercase">Formulir Request Perangkat</h1>
+            <h1 className="text-lg font-bold tracking-wide uppercase">Form Request</h1>
             <p className="text-neutral-600">IT Helpdesk</p>
           </div>
         </header>
