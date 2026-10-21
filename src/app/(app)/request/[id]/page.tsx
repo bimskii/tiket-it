@@ -81,6 +81,13 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
               )}
               {request.completed_at && (<><dt className="text-muted">Selesai pada</dt><dd>{formatDateTime(request.completed_at)}</dd></>)}
             </dl>
+            {request.status === "diterima" || request.status === "selesai" ? (
+              <Link href={`/request/${request.id}/cetak`} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                Cetak form
+              </Link>
+            ) : request.status === "menunggu" ? (
+              <p className="text-sm text-muted">Form dapat dicetak setelah request diterima admin.</p>
+            ) : null}
           </header>
 
           <section aria-labelledby="desc-h" className="panel p-4">
