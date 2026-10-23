@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { PRIORITIES, REQUEST_STATUSES, ROLES, STATUSES } from "./constants";
+import {
+  HANDOVER_ACCESSORIES,
+  HANDOVER_CONDITIONS,
+  HANDOVER_PURPOSES,
+  PRIORITIES,
+  REQUEST_STATUSES,
+  ROLES,
+  STATUSES,
+} from "./constants";
 
 export type FormState = {
   ok?: boolean;
@@ -9,6 +17,7 @@ export type FormState = {
   ticketId?: string;
   requestId?: string;
   requestNumber?: string;
+  handoverId?: string;
 };
 
 export function toFieldErrors(error: z.ZodError): Record<string, string> {
@@ -90,7 +99,7 @@ export const requestNoteSchema = z.object({
 });
 
 // Nomor HP: spasi, titik, tanda hubung, dan kurung dibuang; sisanya harus 8-15 digit (boleh diawali +).
-const phoneSchema = z
+export const phoneSchema = z
   .string()
   .trim()
   .transform((v) => v.replace(/[\s().-]/g, ""))
@@ -104,3 +113,23 @@ export const employeeProfileSchema = z.object({
 
 // Admin tidak punya divisi (otomatis IT).
 export const adminProfileSchema = employeeProfileSchema.omit({ division: true });
+
+const optionalText = (max: number, message: string) =>
+  z.string().trim().max(max, message).optional().transform((v) => (v ? v : null));
+
+export const handoverSchema = z.object({
+  user_name: z.string().trim().min(2, "Nama minimal 2 karakter.").max(100, "Nama maksimal 100 karakter."),
+  user_position: z.string().trim().min(2, "Jabatan minimal 2 karakter.").max(80, "Jabatan maksimal 80 karakter."),
+  user_division: z.string().trim().min(2, "Divisi minimal 2 karakter.").max(80, "Divisi maksimal 80 karakter."),
+  user_phone: phoneSchema,
+  user_email: z.string().trim().max(254, "Email terlalu panjang.").pipe(z.email("Masukkan alamat email yang valid.")),
+  device_type: z.string().trim().min(2, "Jenis perangkat minimal 2 karakter.").max(60, "Jenis perangkat maksimal 60 karakter."),
+  device_brand: z.string().trim().min(1, "Merk wajib diisi.").max(60, "Merk maksimal 60 karakter."),
+  device_model: z.string().trim().min(1, "Model wajib diisi.").max(80, "Model maksimal 80 karakter."),
+  condition: z.enum(HANDOVER_CONDITIONS, "Pilih kondisi perangkat."),
+  accessories: z.array(z.enum(HANDOVER_ACCESSORIES)),
+  ticket_number: optionalText(30, "Nomor tiket maksimal 30 karakter."),
+  purpose: z.enum(HANDOVER_PURPOSES, "Pilih tujuan serah terima."),
+  purpose_other: optionalText(100, "Keterangan maksimal 100 karakter."),
+  handover_date: z.iso.date("Tanggal serah terima tidak valid."),
+});

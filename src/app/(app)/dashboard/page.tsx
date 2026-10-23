@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ACTIVE_STATUSES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
 import { getUnread } from "@/lib/unread";
+import { HandoverList } from "./handover-list";
 import { dashHref, type DashTab } from "./href";
 import { RequestQueue } from "./request-queue";
 import { TicketQueue } from "./ticket-queue";
@@ -31,7 +32,8 @@ function Card({ label, value, href }: { label: string; value: number; href?: str
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<Record<string, Param>> }) {
   const admin = await requireAdmin();
   const sp = await searchParams;
-  const tab: DashTab = one(sp.tab) === "request" ? "request" : "tiket";
+  const tabParam = one(sp.tab);
+  const tab: DashTab = tabParam === "request" || tabParam === "serah-terima" ? tabParam : "tiket";
 
   const supabase = await createClient();
   const unread = await getUnread();
@@ -45,9 +47,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const activeCount = active.count ?? 0;
   const pendingCount = pending.count ?? 0;
 
-  const tabs: { key: DashTab; label: string; n: number }[] = [
+  const tabs: { key: DashTab; label: string; n?: number }[] = [
     { key: "tiket", label: "Tiket", n: activeCount },
     { key: "request", label: "Request", n: pendingCount },
+    { key: "serah-terima", label: "Serah terima" },
   ];
 
   return (
@@ -75,16 +78,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             }`}
           >
             {t.label}
-            <span className="rounded-full bg-canvas px-2 text-xs leading-5">{t.n}</span>
+            {t.n !== undefined && <span className="rounded-full bg-canvas px-2 text-xs leading-5">{t.n}</span>}
           </Link>
         ))}
       </nav>
 
-      {tab === "tiket" ? (
-        <TicketQueue admin={admin} f={one(sp.f)} urut={one(sp.urut)} arah={one(sp.arah)} />
-      ) : (
-        <RequestQueue rf={one(sp.rf)} />
-      )}
+      {tab === "tiket" && <TicketQueue admin={admin} f={one(sp.f)} urut={one(sp.urut)} arah={one(sp.arah)} />}
+      {tab === "request" && <RequestQueue rf={one(sp.rf)} />}
+      {tab === "serah-terima" && <HandoverList />}
     </div>
   );
 }

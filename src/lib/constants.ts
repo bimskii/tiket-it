@@ -55,3 +55,24 @@ export const REQUEST_PHOTO_TYPES: Record<string, string> = {
   "image/webp": "webp",
 };
 export const REQUEST_PHOTO_ACCEPT = Object.keys(REQUEST_PHOTO_TYPES).join(",");
+
+// Form serah terima perangkat IT
+export const HANDOVER_CONDITIONS = ["baru", "bekas"] as const;
+export type HandoverCondition = (typeof HANDOVER_CONDITIONS)[number];
+export const HANDOVER_CONDITION_LABEL: Record<HandoverCondition, string> = { baru: "Baru", bekas: "Bekas" };
+
+export const HANDOVER_ACCESSORIES = ["adaptor", "mouse", "tas"] as const;
+export type HandoverAccessory = (typeof HANDOVER_ACCESSORIES)[number];
+export const HANDOVER_ACCESSORY_LABEL: Record<HandoverAccessory, string> = {
+  adaptor: "Adaptor / Charger",
+  mouse: "Mouse",
+  tas: "Tas",
+};
+
+export const HANDOVER_PURPOSES = ["penggantian", "peminjaman", "lainnya"] as const;
+export type HandoverPurpose = (typeof HANDOVER_PURPOSES)[number];
+export const HANDOVER_PURPOSE_LABEL: Record<HandoverPurpose, string> = {
+  penggantian: "Penggantian perangkat",
+  peminjaman: "Peminjaman",
+  lainnya: "Lainnya",
+};

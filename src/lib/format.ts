@@ -20,3 +20,15 @@ export function formatBytes(n: number): string {
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+const dateOnly = new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "UTC" });
+
+/** Untuk kolom bertipe date (YYYY-MM-DD): diformat tanpa pergeseran zona waktu. */
+export function formatDate(d: string): string {
+  return dateOnly.format(new Date(`${d}T00:00:00Z`));
+}
+
+/** Tanggal hari ini (YYYY-MM-DD) menurut zona waktu Jakarta. */
+export function todayJakarta(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+}

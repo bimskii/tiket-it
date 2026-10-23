@@ -1,4 +1,12 @@
-import type { RequestStatus, TicketPriority, TicketStatus, UserRole } from "./constants";
+import type {
+  HandoverAccessory,
+  HandoverCondition,
+  HandoverPurpose,
+  RequestStatus,
+  TicketPriority,
+  TicketStatus,
+  UserRole,
+} from "./constants";
 
 export type Profile = {
   id: string;
@@ -87,4 +95,27 @@ export type RequestPhotoRow = {
   size_bytes: number;
   created_at: string;
   uploader: PersonRef;
+};
+
+export type HandoverRow = {
+  id: string;
+  handover_number: string;
+  user_name: string;
+  user_division: string;
+  device_type: string;
+  device_brand: string;
+  device_model: string;
+  purpose: HandoverPurpose;
+  purpose_other: string | null;
+  handover_date: string;
+};
+
+export type HandoverDetail = HandoverRow & {
+  user_position: string;
+  user_phone: string;
+  user_email: string;
+  condition: HandoverCondition;
+  accessories: HandoverAccessory[];
+  ticket_number: string | null;
+  officer: PersonRef;
 };
