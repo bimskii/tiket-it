@@ -43,7 +43,6 @@ function Signature({ role, name }: { role: string; name?: string }) {
       <p className="font-medium">{role}</p>
       <div className="h-24" aria-hidden="true" />
       <p className="border-t border-neutral-800 pt-1 font-medium">{name ? name : "\u00a0"}</p>
-      <p className="mt-2 text-xs text-neutral-600">Tanggal: ..........................</p>
     </div>
   );
 }
