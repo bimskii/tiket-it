@@ -41,16 +41,16 @@ function Box({ checked, label, wrap = false, className = "" }: { checked: boolea
 function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <dt className="text-[10px] tracking-wide text-neutral-500 uppercase">{label}</dt>
-      <dd className="border-b border-neutral-300 pb-0.5 font-medium break-words">{children}</dd>
+      <dt className="text-[11px] tracking-wide text-neutral-500 uppercase">{label}</dt>
+      <dd className="border-b border-neutral-300 pb-1 text-sm font-medium break-words">{children}</dd>
     </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className="mt-3 break-inside-avoid">
-      <h2 className="mb-1.5 border-b border-neutral-800 pb-0.5 text-[11px] font-bold tracking-wide uppercase">{title}</h2>
+    <section className={`mt-5 break-inside-avoid ${className}`}>
+      <h2 className="mb-2 border-b border-neutral-800 pb-1 text-xs font-bold tracking-wide uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -59,9 +59,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Signature({ role, name }: { role: string; name: string }) {
   return (
     <div className="break-inside-avoid text-center">
-      <p className="font-medium">{role}</p>
-      <div className="h-28 print:h-32" aria-hidden="true" />
-      <p className="border-t border-neutral-800 pt-1 font-medium">{name}</p>
+      <p className="text-sm font-medium">{role}</p>
+      <div className="h-28" aria-hidden="true" />
+      <p className="border-t border-neutral-800 pt-1 text-sm font-medium">{name}</p>
     </div>
   );
 }
@@ -85,18 +85,22 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
   const printedAt = formatDateTime(new Date().toISOString());
 
   return (
-    <div className="min-h-screen bg-neutral-100 px-4 py-6 print:bg-white print:p-0">
-      <div className="mx-auto mb-4 flex max-w-[210mm] flex-wrap items-center justify-between gap-3 print:hidden">
+    <div className="min-h-screen bg-neutral-100 px-4 py-6 print:min-h-0 print:bg-white print:p-0">
+      {/* Form memenuhi seluruh kertas A4: margin halaman 0, jarak tepi diatur lewat padding artikel. */}
+      <style>{`@media print { @page { size: A4 portrait; margin: 0; } html, body { margin: 0; padding: 0; } }`}</style>
+      <div className="mx-auto mb-4 flex w-[210mm] max-w-full flex-wrap items-center justify-between gap-3 print:hidden">
         <Link href={`/serah-terima/${h.id}`} className="text-sm text-accent-text hover:underline">← Kembali ke form</Link>
         <PrintButton />
       </div>
 
-      {/* Tinggi minimum mengikuti area cetak A4 setelah margin halaman 15 mm. */}
-      <article className="mx-auto max-w-[210mm] bg-white p-8 text-[13px] leading-relaxed text-neutral-900 shadow-sm print:flex print:min-h-[267mm] print:max-w-none print:flex-col print:p-0 print:shadow-none">
-        <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-3">
-          <Image src={logo} alt="B&B Zipper" priority className="h-8 w-auto" />
+      {/* Satu lembar A4 penuh (210 x 297 mm): tinggi dikunci, kolom Catatan melebar mengisi sisa ruang,
+          sehingga tanda tangan & footer selalu berada di bagian bawah kertas. Jarak tepi 12-14 mm
+          (printer rumahan/kantor umumnya tidak bisa mencetak sampai ke tepi kertas). */}
+      <article className="mx-auto flex min-h-[297mm] w-[210mm] flex-col bg-white px-[14mm] py-[12mm] text-[13px] leading-snug text-neutral-900 shadow-sm print:mx-0 print:h-[296mm] print:min-h-0 print:overflow-hidden print:shadow-none">
+        <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-4">
+          <Image src={logo} alt="B&B Zipper" priority className="h-10 w-auto" />
           <div className="text-right">
-            <h1 className="text-base font-bold tracking-wide uppercase">Form Serah Terima Perangkat IT</h1>
+            <h1 className="text-lg font-bold tracking-wide uppercase">Form Serah Terima Perangkat IT</h1>
             <p className="text-neutral-600">
               No. {h.handover_number} · Tanggal serah terima:{" "}
               <span className="font-semibold text-neutral-900">{formatDate(h.handover_date)}</span>
@@ -105,7 +109,7 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
         </header>
 
         <Section title="A. Data user">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3">
             <Field label="Nama">{h.user_name}</Field>
             <Field label="Jabatan">{h.user_position}</Field>
             <Field label="Divisi">{h.user_division}</Field>
@@ -115,7 +119,7 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
         </Section>
 
         <Section title="B. Detail perangkat">
-          <dl className="grid grid-cols-3 gap-x-6 gap-y-1.5">
+          <dl className="grid grid-cols-3 gap-x-6 gap-y-3">
             <Field label="Jenis perangkat">{h.device_type}</Field>
             <Field label="Merk">{h.device_brand}</Field>
             <Field label="Model">{h.device_model}</Field>
@@ -147,25 +151,25 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
           </div>
         </Section>
 
-        <Section title="D. Catatan">
+        <Section title="D. Catatan" className="flex min-h-24 flex-1 flex-col">
           {/* Newline dilipat menjadi spasi agar tingginya terbatas (maks. 300 karakter = sekitar 3 baris). */}
-          <p className="min-h-12 border border-neutral-400 p-2 break-words whitespace-normal">{h.notes ?? ""}</p>
+          <p className="min-h-16 flex-1 border border-neutral-400 p-2.5 text-sm break-words whitespace-normal">{h.notes ?? ""}</p>
         </Section>
 
-        <section className="mt-3 break-inside-avoid border border-neutral-400 p-2.5" aria-label="Pernyataan">
-          <h2 className="mb-0.5 font-semibold">Pernyataan</h2>
+        <section className="mt-5 break-inside-avoid border border-neutral-400 p-3.5" aria-label="Pernyataan">
+          <h2 className="mb-1 text-sm font-semibold">Pernyataan</h2>
           <p>
             Dengan menandatangani formulir ini, saya menyatakan telah menerima perangkat sebagaimana tercantum di atas
             dan akan menjaga serta merawat perangkat tersebut dengan baik selama berada dalam penguasaan saya.
           </p>
         </section>
 
-        <section className="mx-auto mt-4 grid max-w-[150mm] grid-cols-2 gap-16 print:mt-auto print:w-full print:pt-8" aria-label="Tanda tangan">
+        <section className="mx-auto mt-6 grid w-full max-w-[160mm] grid-cols-2 gap-20" aria-label="Tanda tangan">
           <Signature role="Penerima (User)" name={h.user_name} />
           <Signature role="Petugas IT" name={personName(h.officer)} />
         </section>
 
-        <footer className="mt-4 border-t border-neutral-300 pt-1.5 text-[10px] text-neutral-500 print:mt-6">
+        <footer className="mt-5 border-t border-neutral-300 pt-2 text-[10px] text-neutral-500">
           Dicetak dari IT Helpdesk pada {printedAt} oleh {personName(user)}.
         </footer>
       </article>
