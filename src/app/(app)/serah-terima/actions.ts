@@ -39,7 +39,7 @@ export async function saveHandoverAction(formData: FormData): Promise<FormState>
     const { data, error } = await supabase.from("handovers").update(payload).eq("id", id).select("id");
     if (error) return { message: friendlyDbError(error) };
     if (!data?.length) return { message: "Form tidak ditemukan atau sudah dihapus." };
-    revalidatePath("/dashboard");
+    revalidatePath("/serah-terima");
     revalidatePath(`/serah-terima/${id}`);
     return { ok: true, handoverId: id, message: "Perubahan disimpan." };
   }
@@ -50,7 +50,7 @@ export async function saveHandoverAction(formData: FormData): Promise<FormState>
     .select("id")
     .single();
   if (error) return { message: friendlyDbError(error) };
-  revalidatePath("/dashboard");
+  revalidatePath("/serah-terima");
   return { ok: true, handoverId: data.id };
 }
 
@@ -59,12 +59,12 @@ export async function deleteHandoverAction(formData: FormData): Promise<void> {
   if (!admin) redirect("/tiket");
 
   const id = String(formData.get("id") ?? "");
-  if (!z.uuid().safeParse(id).success) redirect("/dashboard?tab=serah-terima");
+  if (!z.uuid().safeParse(id).success) redirect("/serah-terima");
 
   const supabase = await createClient();
   const { error } = await supabase.from("handovers").delete().eq("id", id);
   if (error) throw new Error(friendlyDbError(error));
 
-  revalidatePath("/dashboard");
-  redirect("/dashboard?tab=serah-terima");
+  revalidatePath("/serah-terima");
+  redirect("/serah-terima");
 }

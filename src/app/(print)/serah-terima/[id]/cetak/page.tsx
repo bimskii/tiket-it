@@ -21,40 +21,46 @@ import { PrintButton } from "./print-button";
 export const metadata: Metadata = { title: "Cetak form serah terima" };
 
 /** Kotak centang digambar dengan SVG agar tercetak sama di semua browser (tanpa bergantung pada font). */
-function Box({ checked, label }: { checked: boolean; label: string }) {
+function Box({ checked, label, wrap = false, className = "" }: { checked: boolean; label: string; wrap?: boolean; className?: string }) {
   return (
-    <span className="mr-5 inline-flex items-center gap-1.5 whitespace-nowrap">
-      <span className="inline-flex size-4 items-center justify-center border border-neutral-800" aria-hidden="true">
+    <span className={`inline-flex items-start gap-1.5 ${wrap ? "min-w-0" : "mr-4 whitespace-nowrap"} ${className}`}>
+      <span className="mt-px inline-flex size-3.5 shrink-0 items-center justify-center border border-neutral-800" aria-hidden="true">
         {checked && (
-          <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 8.5l3.2 3.2L13 4.5" />
           </svg>
         )}
       </span>
-      <span>{label}</span>
+      <span className={wrap ? "min-w-0 break-words" : undefined}>{label}</span>
       <span className="sr-only">{checked ? "(dipilih)" : "(tidak dipilih)"}</span>
     </span>
   );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+/** Label kecil di atas nilai: lebih hemat tinggi daripada baris label-kiri/nilai-kanan. */
+function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className="grid grid-cols-[9rem_1fr] gap-x-3 py-1.5">
-      <dt className="text-neutral-600">{label}</dt>
-      <dd className="font-medium break-words">{children}</dd>
+    <div className={className}>
+      <dt className="text-[10px] tracking-wide text-neutral-500 uppercase">{label}</dt>
+      <dd className="border-b border-neutral-300 pb-0.5 font-medium break-words">{children}</dd>
     </div>
   );
 }
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-5 mb-1 border-b border-neutral-800 pb-1 text-[13px] font-bold tracking-wide uppercase">{children}</h2>;
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-3 break-inside-avoid">
+      <h2 className="mb-1.5 border-b border-neutral-800 pb-0.5 text-[11px] font-bold tracking-wide uppercase">{title}</h2>
+      {children}
+    </section>
+  );
 }
 
 function Signature({ role, name }: { role: string; name: string }) {
   return (
     <div className="break-inside-avoid text-center">
       <p className="font-medium">{role}</p>
-      <div className="h-24" aria-hidden="true" />
+      <div className="h-20" aria-hidden="true" />
       <p className="border-t border-neutral-800 pt-1 font-medium">{name}</p>
     </div>
   );
@@ -69,7 +75,7 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
   const { data, error } = await supabase
     .from("handovers")
     .select(
-      "id, handover_number, user_name, user_position, user_division, user_phone, user_email, device_type, device_brand, device_model, condition, accessories, ticket_number, purpose, purpose_other, handover_date, officer:profiles!handovers_created_by_fkey(full_name, email)",
+      "id, handover_number, user_name, user_position, user_division, user_phone, user_email, device_type, device_brand, device_model, condition, accessories, ticket_number, purpose, purpose_other, handover_date, notes, officer:profiles!handovers_created_by_fkey(full_name, email)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -85,65 +91,83 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
         <PrintButton />
       </div>
 
-      <article className="mx-auto max-w-[210mm] bg-white p-10 text-[13px] leading-relaxed text-neutral-900 shadow-sm print:max-w-none print:p-0 print:shadow-none">
-        <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-4">
-          <Image src={logo} alt="B&B Zipper" priority className="h-9 w-auto" />
+      {/* Dirancang muat satu halaman A4 (margin 15 mm): font 12 px, kolom berdampingan, catatan dibatasi 300 karakter. */}
+      <article className="mx-auto max-w-[210mm] bg-white p-8 text-xs leading-snug text-neutral-900 shadow-sm print:max-w-none print:p-0 print:shadow-none">
+        <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-3">
+          <Image src={logo} alt="B&B Zipper" priority className="h-8 w-auto" />
           <div className="text-right">
-            <h1 className="text-lg font-bold tracking-wide uppercase">Form Serah Terima Perangkat IT</h1>
-            <p className="text-neutral-600">No. {h.handover_number}</p>
+            <h1 className="text-base font-bold tracking-wide uppercase">Form Serah Terima Perangkat IT</h1>
+            <p className="text-neutral-600">
+              No. {h.handover_number} · Tanggal serah terima:{" "}
+              <span className="font-semibold text-neutral-900">{formatDate(h.handover_date)}</span>
+            </p>
           </div>
         </header>
 
-        <dl className="mt-3">
-          <Row label="Tanggal serah terima">{formatDate(h.handover_date)}</Row>
-        </dl>
+        <Section title="A. Data user">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+            <Field label="Nama">{h.user_name}</Field>
+            <Field label="Jabatan">{h.user_position}</Field>
+            <Field label="Divisi">{h.user_division}</Field>
+            <Field label="Nomor telepon">{h.user_phone}</Field>
+            <Field label="Email" className="col-span-2">{h.user_email}</Field>
+          </dl>
+        </Section>
 
-        <Heading>A. Data user</Heading>
-        <dl className="divide-y divide-neutral-200">
-          <Row label="Nama">{h.user_name}</Row>
-          <Row label="Jabatan">{h.user_position}</Row>
-          <Row label="Divisi">{h.user_division}</Row>
-          <Row label="Nomor telepon">{h.user_phone}</Row>
-          <Row label="Email">{h.user_email}</Row>
-        </dl>
+        <Section title="B. Detail perangkat">
+          <dl className="grid grid-cols-3 gap-x-6 gap-y-1.5">
+            <Field label="Jenis perangkat">{h.device_type}</Field>
+            <Field label="Merk">{h.device_brand}</Field>
+            <Field label="Model">{h.device_model}</Field>
+            <Field label="Kondisi">
+              {HANDOVER_CONDITIONS.map((c) => <Box key={c} checked={h.condition === c} label={HANDOVER_CONDITION_LABEL[c]} />)}
+            </Field>
+            <Field label="Kelengkapan" className="col-span-2">
+              {HANDOVER_ACCESSORIES.map((a) => <Box key={a} checked={h.accessories.includes(a)} label={HANDOVER_ACCESSORY_LABEL[a]} />)}
+            </Field>
+            <Field label="Nomor tiket" className="col-span-3">{h.ticket_number || "—"}</Field>
+          </dl>
+        </Section>
 
-        <Heading>B. Detail perangkat</Heading>
-        <dl className="divide-y divide-neutral-200">
-          <Row label="Jenis perangkat">{h.device_type}</Row>
-          <Row label="Merk">{h.device_brand}</Row>
-          <Row label="Model">{h.device_model}</Row>
-          <Row label="Kondisi">
-            {HANDOVER_CONDITIONS.map((c) => <Box key={c} checked={h.condition === c} label={HANDOVER_CONDITION_LABEL[c]} />)}
-          </Row>
-          <Row label="Kelengkapan">
-            {HANDOVER_ACCESSORIES.map((a) => <Box key={a} checked={h.accessories.includes(a)} label={HANDOVER_ACCESSORY_LABEL[a]} />)}
-          </Row>
-          <Row label="Nomor tiket">{h.ticket_number || "—"}</Row>
-        </dl>
+        <Section title="C. Tujuan serah terima">
+          {/* "Lainnya" boleh berisi keterangan panjang: teksnya dibungkus agar tidak keluar dari tepi kertas. */}
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {HANDOVER_PURPOSES.map((p) => {
+              const isOther = p === "lainnya";
+              return (
+                <Box
+                  key={p}
+                  checked={h.purpose === p}
+                  wrap={isOther}
+                  className={isOther ? "flex-1 basis-[60mm]" : ""}
+                  label={isOther && h.purpose === "lainnya" && h.purpose_other ? `Lainnya: ${h.purpose_other}` : HANDOVER_PURPOSE_LABEL[p]}
+                />
+              );
+            })}
+          </div>
+        </Section>
 
-        <Heading>C. Tujuan serah terima</Heading>
-        <p className="py-1.5">
-          {HANDOVER_PURPOSES.map((p) => (
-            <Box
-              key={p}
-              checked={h.purpose === p}
-              label={p === "lainnya" && h.purpose === "lainnya" && h.purpose_other ? `Lainnya: ${h.purpose_other}` : HANDOVER_PURPOSE_LABEL[p]}
-            />
-          ))}
-        </p>
+        <Section title="D. Catatan">
+          {/* Newline dilipat menjadi spasi agar tingginya terbatas (maks. 300 karakter = sekitar 3 baris). */}
+          <p className="min-h-12 border border-neutral-400 p-2 break-words whitespace-normal">{h.notes ?? ""}</p>
+        </Section>
 
-        <section className="mt-5 break-inside-avoid border border-neutral-400 p-3" aria-label="Pernyataan">
-          <h2 className="mb-1 font-semibold">Pernyataan</h2>
+        <section className="mt-3 break-inside-avoid border border-neutral-400 p-2.5" aria-label="Pernyataan">
+          <h2 className="mb-0.5 font-semibold">Pernyataan</h2>
           <p>
             Dengan menandatangani formulir ini, saya menyatakan telah menerima perangkat sebagaimana tercantum di atas
             dan akan menjaga serta merawat perangkat tersebut dengan baik selama berada dalam penguasaan saya.
           </p>
         </section>
 
-        <section className="mx-auto mt-6 grid max-w-[150mm] grid-cols-2 gap-16" aria-label="Tanda tangan">
+        <section className="mx-auto mt-4 grid max-w-[150mm] grid-cols-2 gap-16" aria-label="Tanda tangan">
           <Signature role="Penerima (User)" name={h.user_name} />
           <Signature role="Petugas IT" name={personName(h.officer)} />
         </section>
+
+        <footer className="mt-4 border-t border-neutral-300 pt-1.5 text-[10px] text-neutral-500">
+          Dicetak dari IT Helpdesk pada {printedAt} oleh {personName(user)}.
+        </footer>
       </article>
     </div>
   );

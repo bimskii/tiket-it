@@ -20,7 +20,7 @@ export default async function HandoverDetailPage({ params }: { params: Promise<{
   const { data, error } = await supabase
     .from("handovers")
     .select(
-      "id, handover_number, user_name, user_position, user_division, user_phone, user_email, device_type, device_brand, device_model, condition, accessories, ticket_number, purpose, purpose_other, handover_date",
+      "id, handover_number, user_name, user_position, user_division, user_phone, user_email, device_type, device_brand, device_model, condition, accessories, ticket_number, purpose, purpose_other, handover_date, notes",
     )
     .eq("id", id)
     .maybeSingle();
@@ -30,7 +30,7 @@ export default async function HandoverDetailPage({ params }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/dashboard?tab=serah-terima" className="text-sm text-accent-text hover:underline">← Kembali</Link>
+      <Link href="/serah-terima" className="text-sm text-accent-text hover:underline">← Kembali</Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm text-muted">{handover.handover_number}</p>

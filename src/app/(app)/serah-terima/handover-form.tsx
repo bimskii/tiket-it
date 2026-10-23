@@ -136,6 +136,14 @@ export function HandoverForm({ handover, defaultDate }: { handover?: HandoverDet
         )}
       </fieldset>
 
+      <div className="panel p-5">
+        <label htmlFor="notes" className="label">Catatan <span className="font-normal text-muted">(opsional, maks. 300 karakter)</span></label>
+        <textarea id="notes" name="notes" rows={3} maxLength={300} className="field" defaultValue={handover?.notes ?? ""}
+          placeholder="Contoh: Laptop diserahkan lengkap dengan segel garansi."
+          aria-invalid={Boolean(fe.notes)} aria-describedby={fe.notes ? "notes-error" : undefined} />
+        <FieldError id="notes-error" message={fe.notes} />
+      </div>
+
       <div className="panel p-5 sm:max-w-xs">
         <label htmlFor="handover_date" className="label">Tanggal serah terima</label>
         <input id="handover_date" name="handover_date" type="date" required className="field"
@@ -147,7 +155,7 @@ export function HandoverForm({ handover, defaultDate }: { handover?: HandoverDet
         <button type="submit" className="btn btn-primary" disabled={pending} aria-busy={pending}>
           {pending ? "Menyimpan…" : handover ? "Simpan perubahan" : "Simpan form"}
         </button>
-        <Link href="/dashboard?tab=serah-terima" className="btn btn-secondary">{handover ? "Kembali" : "Batal"}</Link>
+        <Link href="/serah-terima" className="btn btn-secondary">{handover ? "Kembali" : "Batal"}</Link>
       </div>
     </form>
   );

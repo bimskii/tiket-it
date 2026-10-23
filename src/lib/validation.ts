@@ -132,4 +132,5 @@ export const handoverSchema = z.object({
   purpose: z.enum(HANDOVER_PURPOSES, "Pilih tujuan serah terima."),
   purpose_other: optionalText(100, "Keterangan maksimal 100 karakter."),
   handover_date: z.iso.date("Tanggal serah terima tidak valid."),
+  notes: optionalText(300, "Catatan maksimal 300 karakter."),
 });

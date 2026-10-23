@@ -19,11 +19,7 @@ export async function HandoverList() {
   const rows = (data ?? []) as unknown as HandoverRow[];
 
   return (
-    <section className="space-y-4" aria-label="Form serah terima perangkat">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">Form serah terima perangkat IT yang sudah dibuat. Dapat diedit, dicetak ulang, atau dihapus.</p>
-        <Link href="/serah-terima/baru" className="btn btn-primary">Buat form serah terima</Link>
-      </div>
+    <section className="space-y-4" aria-label="Daftar form serah terima">
       {rows.length === 0 ? (
         <EmptyState
           title="Belum ada form serah terima"

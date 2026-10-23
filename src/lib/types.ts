@@ -117,5 +117,6 @@ export type HandoverDetail = HandoverRow & {
   condition: HandoverCondition;
   accessories: HandoverAccessory[];
   ticket_number: string | null;
+  notes: string | null;
   officer: PersonRef;
 };

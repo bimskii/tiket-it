@@ -5,7 +5,6 @@ import { requireAdmin } from "@/lib/auth";
 import { ACTIVE_STATUSES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
 import { getUnread } from "@/lib/unread";
-import { HandoverList } from "./handover-list";
 import { dashHref, type DashTab } from "./href";
 import { RequestQueue } from "./request-queue";
 import { TicketQueue } from "./ticket-queue";
@@ -32,8 +31,7 @@ function Card({ label, value, href }: { label: string; value: number; href?: str
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<Record<string, Param>> }) {
   const admin = await requireAdmin();
   const sp = await searchParams;
-  const tabParam = one(sp.tab);
-  const tab: DashTab = tabParam === "request" || tabParam === "serah-terima" ? tabParam : "tiket";
+  const tab: DashTab = one(sp.tab) === "request" ? "request" : "tiket";
 
   const supabase = await createClient();
   const unread = await getUnread();
@@ -50,7 +48,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const tabs: { key: DashTab; label: string; n?: number }[] = [
     { key: "tiket", label: "Tiket", n: activeCount },
     { key: "request", label: "Request", n: pendingCount },
-    { key: "serah-terima", label: "Serah terima" },
   ];
 
   return (
@@ -85,7 +82,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       {tab === "tiket" && <TicketQueue admin={admin} f={one(sp.f)} urut={one(sp.urut)} arah={one(sp.arah)} />}
       {tab === "request" && <RequestQueue rf={one(sp.rf)} />}
-      {tab === "serah-terima" && <HandoverList />}
     </div>
   );
 }

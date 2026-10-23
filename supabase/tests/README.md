@@ -1,6 +1,6 @@
 # Uji RLS lokal (opsional)
 
-Menjalankan semua migration di Postgres embedded dengan stub skema `auth`/`storage`, lalu 111 skenario
+Menjalankan semua migration di Postgres embedded dengan stub skema `auth`/`storage`, lalu 117 skenario
 (isolasi antar karyawan, eskalasi peran, kolom terkunci, trigger, kebijakan storage, penanda balasan baru, request perangkat, catatan admin, alur terima/tolak, profil, serah terima).
 
     pip install pgserver

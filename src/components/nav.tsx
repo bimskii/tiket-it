@@ -15,6 +15,7 @@ const userLinks = [
 const adminLinks = [
   { href: "/dashboard", label: "Dashboard", badge: "other" as const },
   { href: "/tiket", label: "Tiket saya", badge: "own" as const },
+  { href: "/serah-terima", label: "Serah terima", badge: null },
   { href: "/pengaturan", label: "Pengaturan", badge: null },
 ];
 

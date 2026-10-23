@@ -1,4 +1,4 @@
-export type DashTab = "tiket" | "request" | "serah-terima";
+export type DashTab = "tiket" | "request";
 
 type DashParams = { tab?: DashTab; f?: string; urut?: string | null; arah?: string; rf?: string };
 

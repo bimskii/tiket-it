@@ -10,7 +10,7 @@ export default async function NewHandoverPage() {
   await requireAdmin();
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/dashboard?tab=serah-terima" className="text-sm text-accent-text hover:underline">← Kembali</Link>
+      <Link href="/serah-terima" className="text-sm text-accent-text hover:underline">← Kembali</Link>
       <div>
         <h1 className="text-xl font-semibold">Form serah terima perangkat IT</h1>
         <p className="mt-1 text-sm text-muted">Setelah disimpan, form dapat diedit, dicetak, atau dihapus dari daftar.</p>
