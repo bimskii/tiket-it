@@ -170,7 +170,7 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
         </section>
 
         <footer className="mt-5 border-t border-neutral-300 pt-2 text-[10px] text-neutral-500">
-          Dicetak dari IT Helpdesk pada {printedAt} oleh {personName(user)}.
+          Dicetak pada {printedAt} oleh {personName(user)}.
         </footer>
       </article>
     </div>
