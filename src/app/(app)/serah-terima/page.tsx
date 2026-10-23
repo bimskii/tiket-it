@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RefreshButton } from "@/components/refresh-button";
 import { requireAdmin } from "@/lib/auth";
 import { HandoverList } from "./handover-list";
 
