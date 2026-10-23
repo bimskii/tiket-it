@@ -15,7 +15,6 @@ export default async function HandoverIndexPage() {
           <p className="mt-1 text-sm text-muted">Form yang sudah dibuat dapat diedit, dicetak ulang, atau dihapus.</p>
         </div>
         <div className="flex items-center gap-2">
-          <RefreshButton />
           <Link href="/serah-terima/baru" className="btn btn-primary">Buat form serah terima</Link>
         </div>
       </div>
