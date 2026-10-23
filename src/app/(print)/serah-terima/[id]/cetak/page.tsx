@@ -60,7 +60,7 @@ function Signature({ role, name }: { role: string; name: string }) {
   return (
     <div className="break-inside-avoid text-center">
       <p className="font-medium">{role}</p>
-      <div className="h-20" aria-hidden="true" />
+      <div className="h-28 print:h-32" aria-hidden="true" />
       <p className="border-t border-neutral-800 pt-1 font-medium">{name}</p>
     </div>
   );
@@ -91,8 +91,8 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
         <PrintButton />
       </div>
 
-      {/* Dirancang muat satu halaman A4 (margin 15 mm): font 12 px, kolom berdampingan, catatan dibatasi 300 karakter. */}
-      <article className="mx-auto max-w-[210mm] bg-white p-8 text-xs leading-snug text-neutral-900 shadow-sm print:max-w-none print:p-0 print:shadow-none">
+      {/* Tinggi minimum mengikuti area cetak A4 setelah margin halaman 15 mm. */}
+      <article className="mx-auto max-w-[210mm] bg-white p-8 text-[13px] leading-relaxed text-neutral-900 shadow-sm print:flex print:min-h-[267mm] print:max-w-none print:flex-col print:p-0 print:shadow-none">
         <header className="flex items-start justify-between gap-6 border-b-2 border-neutral-900 pb-3">
           <Image src={logo} alt="B&B Zipper" priority className="h-8 w-auto" />
           <div className="text-right">
@@ -160,12 +160,12 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
           </p>
         </section>
 
-        <section className="mx-auto mt-4 grid max-w-[150mm] grid-cols-2 gap-16" aria-label="Tanda tangan">
+        <section className="mx-auto mt-4 grid max-w-[150mm] grid-cols-2 gap-16 print:mt-auto print:w-full print:pt-8" aria-label="Tanda tangan">
           <Signature role="Penerima (User)" name={h.user_name} />
           <Signature role="Petugas IT" name={personName(h.officer)} />
         </section>
 
-        <footer className="mt-4 border-t border-neutral-300 pt-1.5 text-[10px] text-neutral-500">
+        <footer className="mt-4 border-t border-neutral-300 pt-1.5 text-[10px] text-neutral-500 print:mt-6">
           Dicetak dari IT Helpdesk pada {printedAt} oleh {personName(user)}.
         </footer>
       </article>
