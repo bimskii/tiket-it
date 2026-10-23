@@ -144,10 +144,6 @@ export default async function PrintHandoverPage({ params }: { params: Promise<{ 
           <Signature role="Penerima (User)" name={h.user_name} />
           <Signature role="Petugas IT" name={personName(h.officer)} />
         </section>
-
-        <footer className="mt-8 border-t border-neutral-300 pt-2 text-[11px] text-neutral-500">
-          Dicetak dari IT Helpdesk pada {printedAt} oleh {personName(user)}.
-        </footer>
       </article>
     </div>
   );
