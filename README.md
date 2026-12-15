@@ -1,40 +1,47 @@
-# Tiket IT
+# IT Ticketing System
 
-Aplikasi tiket bantuan IT internal. Next.js 16 (App Router) + TypeScript + Tailwind v4 + Supabase (Postgres, Auth, Storage) + Vercel.
-Peran: **Karyawan** (`user`) dan **Admin/teknisi** (`admin`, satu peran).
+An internal IT helpdesk ticketing application built with Next.js 16 (App Router) + TypeScript + Tailwind v4 + Supabase (Postgres, Auth, Storage) + Vercel.
 
-## Menjalankan lokal
-1. `npm install`
-2. `cp .env.example .env.local`, isi dua nilai dari Supabase (lihat bawah).
-3. Siapkan Supabase (bagian berikut), lalu `npm run dev` dan buka http://localhost:3000.
+Roles: **Employee** (`user`) and **Admin/Technician** (`admin`, single combined role).
 
-## Menyiapkan Supabase
-1. Buat project di supabase.com.
-2. **Project Settings > API Keys**: salin *Project URL* dan *Publishable key* (`sb_publishable_...`) ke `.env.local`. Service-role/secret key **tidak dipakai** aplikasi ini.
-3. **SQL Editor**: jalankan isi `supabase/migrations/0001_init.sql`, lalu `0002_storage.sql` (atau `supabase db push` jika memakai CLI).
-4. **Authentication > Sign In / Providers**: matikan *Allow new users to sign up*. Wajib: tanpa ini siapa pun yang tahu URL project dapat mendaftar lewat API.
-5. **Authentication > Users > Add user**: buat akun karyawan/admin (centang *Auto Confirm User*). Profil dibuat otomatis dengan peran `user`.
-6. **Admin pertama**: buka `supabase/snippets/buat_admin_pertama.sql`, ganti email, jalankan manual di SQL Editor. Setelah itu admin mengatur peran lain dari menu **Pengguna**.
+## Running Locally
 
-## Deploy ke Vercel
-1. Push repo ke GitHub, lalu *Add New Project* di Vercel dan impor repo (framework terdeteksi otomatis).
-2. Environment Variables: `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (nilai sama dengan `.env.local`).
-3. Deploy. Di Supabase **Authentication > URL Configuration**, set Site URL ke domain Vercel Anda.
+1. Run `npm install`.
+2. Run `cp .env.example .env.local` and populate the two values from Supabase (see below).
+3. Configure Supabase (next section), then run `npm run dev` and open http://localhost:3000.
 
-## Struktur penting
-- `supabase/migrations/` skema, indeks, trigger, RLS, bucket + kebijakan storage
-- `src/proxy.ts` + `src/lib/supabase/` penyegaran sesi (Next 16 `proxy`, `getClaims()`)
-- `src/lib/auth.ts` pengguna saat ini, `requireUser`/`requireAdmin`
-- `src/app/(app)/tiket|antrean|kategori|pengguna` halaman dan server actions
-- `src/lib/validation.ts` skema zod untuk semua input
+## Setting Up Supabase
 
-## Model keamanan
-- RLS aktif di semua tabel; hak akses kolom dibatasi (karyawan tidak bisa mengisi status/penugasan, tidak bisa mengubah peran).
-- Pemeriksaan peran juga dilakukan di setiap halaman admin dan server action; UI bukan kontrol akses.
-- Lampiran: bucket privat, maks 5 MB, hanya PNG/JPG/WEBP/PDF/TXT, path dipaksa `<ticket_id>/<uuid>.<ext>`, unduhan lewat signed URL 10 menit.
+1. Create a new project at supabase.com.
+2. **Project Settings > API Keys**: Copy the *Project URL* and *Publishable key* (`sb_publishable_...`) into `.env.local`. The service-role/secret key is **not used** by this application.
+3. **SQL Editor**: Execute the contents of `supabase/migrations/0001_init.sql`, followed by `0002_storage.sql` (or run `supabase db push` if using the CLI).
+4. **Authentication > Sign In / Providers**: Disable *Allow new users to sign up*. **Required:** Without this setting, anyone who knows the project URL can register via the API.
+5. **Authentication > Users > Add user**: Create employee/admin accounts (ensure *Auto Confirm User* is checked). User profiles are automatically generated with the `user` role.
+6. **First Admin**: Open `supabase/snippets/buat_admin_pertama.sql`, replace the placeholder email, and execute it manually in the SQL Editor. Afterward, admins can manage other user roles via the **Users** (`Pengguna`) menu.
 
-## Keterbatasan MVP
-- Karyawan tidak bisa mengedit atau menutup tiketnya sendiri; hanya admin yang mengubah status.
-- Kategori dinonaktifkan, tidak dihapus. Pengguna tidak bisa dihapus dari aplikasi (tiketnya tertaut).
-- Lampiran tidak bisa dihapus dari aplikasi; batas jumlah file berlaku per unggahan, bukan per tiket.
-- Daftar dibatasi 100 baris tanpa paginasi; belum ada pencarian dan notifikasi email.
+## Deploying to Vercel
+
+1. Push the repository to GitHub, then click *Add New Project* in Vercel and import the repository (the framework is detected automatically).
+2. Configure Environment Variables: Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (matching the values in `.env.local`).
+3. Deploy. In Supabase under **Authentication > URL Configuration**, set the Site URL to your Vercel domain.
+
+## Key Structure
+
+* `supabase/migrations/` — Schema, indexes, triggers, RLS policies, storage buckets, and storage policies
+* `src/proxy.ts` + `src/lib/supabase/` — Session refreshing (Next.js 16 `proxy`, `getClaims()`)
+* `src/lib/auth.ts` — Current user retrieval, `requireUser`/`requireAdmin` guards
+* `src/app/(app)/tiket|antrean|kategori|pengguna` — Application pages and server actions
+* `src/lib/validation.ts` — Zod validation schemas for all inputs
+
+## Security Model
+
+* Row Level Security (RLS) is enabled on all tables; column-level privileges are restricted (employees cannot modify ticket status/assignment or change user roles).
+* Role verification is also enforced on every admin page and server action; the UI is not relied upon for access control.
+* Attachments: Stored in a private bucket, max 5 MB per file, restricted to PNG/JPG/WEBP/PDF/TXT formats, path enforced as `<ticket_id>/<uuid>.<ext>`, and downloaded via 10-minute signed URLs.
+
+## MVP Limitations
+
+* Employees cannot edit or close their own tickets; only admins can update ticket statuses.
+* Categories are deactivated rather than deleted. Users cannot be deleted from the application (as their tickets remain linked).
+* Attachments cannot be deleted from the application; file count limits apply per upload batch rather than per ticket.
+* Lists are capped at 100 rows without pagination; search functionality and email notifications are not yet implemented.
